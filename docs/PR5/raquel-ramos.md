@@ -2,6 +2,7 @@
 # Raquel Ramos
 
 **Team Number:** 11 
+
 **Feature:** Working Chore Dashbore
 
 ## Risk 1
@@ -11,8 +12,8 @@
 then there is concern that [delays in one task could prevent other team members from compliting their work and make it dificult to finish everything on time].
 - **Probability:** 0.5
 - **Impact:** 2(Critical)
-- **Cost:** 3
-- **Exposure:** 1.5
+- **Cost:** 3 days
+- **Exposure:** 1.5 days
 
 ### RMMM (Complete only if this risk is above the cutoff and assigned to you)
 
@@ -30,8 +31,8 @@ then there is concern that [delays in one task could prevent other team members 
 then there is concern that [users may prefer those apps because they offer more features.].
 - **Probability:** 0.9
 - **Impact:** 4 (Negligible)
-- **Cost:** 5
-- **Exposure:** 4.5
+- **Cost:** 5 days
+- **Exposure:** 4.5 days
 
 ## AI Disclosure
 
