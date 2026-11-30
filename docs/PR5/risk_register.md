@@ -19,7 +19,7 @@ One table with these columns: ID, Risk (CTC), Category, P, Impact, Cost (days), 
 
 ### CUTOFF
 
-Risks above this line are the highest-priority risks and require a complete RMMM plan.
+Risks below this line are the highest-priority risks and require a complete RMMM plan.
 
 | ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure (days) | Response | Trigger | Owner | Status |
 |---|---|---|---:|---|---:|---:|---|---|---|---|
