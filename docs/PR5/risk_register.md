@@ -10,10 +10,10 @@ One table with these columns: ID, Risk (CTC), Category, P, Impact, Cost (days), 
 
 | ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure (days) | Response | Trigger | Owner | Status |
 |---|---|---|---:|---|---:|---:|---|---|---|---|
-| R8 | Given that [condition], then there is concern that [consequence]. | Technical | 0.0 | [1-4] | 0 | 0.0 | [Response] | [Trigger] | [Name] | Open |
-| R7 | Given that roommates are human and are thus prone to miss-interpreting instructions, then there is concern that chores might not be completed as desired or as expected by the creator. | Project | 0.3 | 3 | 2 | 0.6 | implement a templet of sorts to help roommates creating the chore to be more detailed | Instructions weren't clear for a chore | [Name] | Open |
-| R6 | Given that [condition], then there is concern that [consequence]. | Technical | 0.0 | [1-4] | 0 | 0.0 | [Response] | [Trigger] | [Name] | Open |
-| R5 | Given that [condition], then there is concern that [consequence]. | Technical | 0.0 | [1-4] | 0 | 0.0 | [Response] | [Trigger] | [Name] | Open |
+| R1 | Given that roommates don't find that the dashboard doesn't have enough functionality for their needs, then there is concern that they might not use our product. | Business | .6 | 2 | 14 | 8.4 | Put out surveys to see what features are needed by roommates and what aren't | Roommates no longer using the service | [Name] | Open |
+| R2  | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
+| R3 | Given that [condition], then there is concern that [consequence]. | Technical | 0.0 | [1-4] | 0 | 0.0 | [Response] | [Trigger] | [Name] | Open |
+| R4 | Given that [condition], then there is concern that [consequence]. | Technical | 0.0 | [1-4] | 0 | 0.0 | [Response] | [Trigger] | [Name] | Open |
 
 ---
 
@@ -23,10 +23,10 @@ Risks below this line are the highest-priority risks and require a complete RMMM
 
 | ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure (days) | Response | Trigger | Owner | Status |
 |---|---|---|---:|---|---:|---:|---|---|---|---|
-| R4 | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
-| R3 | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
-| R2 | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
-| R1 | Given that roommates don't find that the dashboard doesn't have enough functionality for their needs, then there is concern that they might not use our product. | Business | .6 | 2 | 14 | 8.4 | Put out surveys to see what features are needed by roommates and what aren't | Roommates no longer using the service | [Name] | Open |
+| R5 | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
+| R6 | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
+| R7 | Given that roommates are human and are thus prone to miss-interpreting instructions, then there is concern that chores might not be completed as desired or as expected by the creator. | Project | 0.3 | 3 | 2 | 0.6 | implement a templet of sorts to help roommates creating the chore to be more detailed | Instructions weren't clear for a chore | [Name] | Open |
+| R8  | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
 
 ---
 
