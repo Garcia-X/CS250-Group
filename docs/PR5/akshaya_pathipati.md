@@ -23,7 +23,7 @@
 
 ## Risk 2
 
-- **Category:** [Technical / Project / Business]
+- **Category:** Business
 - **Risk (CTC):** Given that roommates don't find that the dashboard doesn't have enough functionality for their needs, then there is concern that they might not use our product.
 - **Probability:** .6
 - **Impact:** 2 (Critical)
