@@ -11,7 +11,7 @@ One table with these columns: ID, Risk (CTC), Category, P, Impact, Cost (days), 
 | ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure (days) | Response | Trigger | Owner | Status |
 |---|---|---|---:|---|---:|---:|---|---|---|---|
 | R1 | Given that roommates don't find that the dashboard doesn't have enough functionality for their needs, then there is concern that they might not use our product. | Business | .6 | 2 | 14 | 8.4 | Mitigate | Roommates no longer using the service | [Name] | Open |
-| R2  | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
+| R2  |Given that the dashboard, creating chores, deleting chores and marking chores as complete depend on each other, then there is concern that delays in one task could prevent other team members from completing their work and make it difficult to finish everything on time. | Project | 0.5 | 2 | 2 | 1.5 | Mitigate | A task takes longer than expected or blocks another task. | Raquel Ramos | Open |
 | R3 | Given that [condition], then there is concern that [consequence]. | Technical | 0.0 | [1-4] | 0 | 0.0 | [Response] | [Trigger] | [Name] | Open |
 | R4 | Given that [condition], then there is concern that [consequence]. | Technical | 0.0 | [1-4] | 0 | 0.0 | [Response] | [Trigger] | [Name] | Open |
 
