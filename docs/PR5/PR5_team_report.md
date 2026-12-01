@@ -84,7 +84,7 @@ Address all of the following:
 
 **Team change-control process:**
 
-[Write your team's 3–5 sentence process here.]
+Any change request to the agreed Chore Dashboard feature scope will be discussed during a team meeting and be recorded as a Github issue describing the requested change. The team will estimate the additional development work in days (Max 1 day) and consider how the change will affect the project deadlines and responsibilities. All team members will review the request and decide to accept, reject, or postpone the change. If the change is approved, the team will update the feature scope and risk register to reflect the new requirements and any additional risks. Changes will not be made if a team member denies the request.
 
 ---
 
