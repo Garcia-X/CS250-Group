@@ -23,10 +23,10 @@ Risks above this line are the highest-priority risks and require a complete RMMM
 
 | ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure (days) | Response | Trigger | Owner | Status |
 |---|---|---|---:|---|---:|---:|---|---|---|---|
-| R5 | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
+| R5 | Given that it's difficult to write tests, then there is concern that we attempt all of them at the end of the sprint. | Project | 0.4 | 2 | 3 | 1.2 | N/A | N/A | N/A | Open |
 | R6 | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
 | R7 | Given that roommates are human and are thus prone to miss-interpreting instructions, then there is concern that chores might not be completed as desired or as expected by the creator. | Project | 0.3 | 3 | 2 | 0.6 | Mitigate | Instructions weren't clear for a chore | [Name] | Open |
-| R8  | Given that [condition], then there is concern that [consequence]. | Business | 0.0 | [1-4] | 0 | 0.0 | N/A | N/A | N/A | Open |
+| R8  | Given that our project relies on Supabase, then there is concern that Supabase goes down and we can no longer use it host our data and old data would be lost. | Business | 0.00001 | 1 | 4 | 0.00004 | N/A | N/A | N/A | Open |
 
 ---
 
@@ -70,4 +70,4 @@ Exposure = Probability × Cost (days)
 5. Make sure every risk above the cutoff has a response and trigger.
 
 ## AI Disclosure
-Use Chat GPT to create this templet.
+Use Chat GPT to create this template.

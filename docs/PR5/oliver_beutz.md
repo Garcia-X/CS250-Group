@@ -2,7 +2,7 @@ Your full name as the heading.
 Your 2 or more risks in CTC, each with category, P, impact, cost, and exposure.   
 Full RMMM for any risk you own. AI disclosure note, if a tool helped you.
 
-Click edit to copy the templet:
+Click edit to copy the template:
 
 # Oliver Beutz
 
@@ -12,7 +12,7 @@ Click edit to copy the templet:
 ## Risk 1
 
 - **Category:** Project
-- **Risk (CTC):** Given that it's difficult to write tests, then there is concern that we attempt all of htem at the end of the sprint.
+- **Risk (CTC):** Given that it's difficult to write tests, then there is concern that we attempt all of them at the end of the sprint.
 - **Probability:** 0.4
 - **Impact:** 2 (Critical)
 - **Cost:** 3 days
