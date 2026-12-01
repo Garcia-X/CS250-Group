@@ -52,25 +52,23 @@ List what the team will **not** build as part of this feature. Requests for thes
 
 Identify the **top 3 risks** from the team's `risk_register.md` and explain why they rank highest. Use the same risk IDs and exposure values shown in the risk register.
 
-### Risk 1: [Risk ID and short name]
+### Risk 1: [R1 Service Switch]
 
-- **Risk (CTC):** [Copy the CTC statement from the risk register.]
-- **Exposure:** [Exposure in days]
-- **Why it ranks among the highest:** [Explain why this risk has a high exposure or could significantly affect the feature.]
+- **Risk (CTC):** Given that roommates don't find that the dashboard doesn't have enough functionality for their needs, then there is concern that they might not use our product.
+- **Exposure:** 8.4
+- **Why it ranks among the highest:** If roommates don't find our system sufficient to fulfill their needs, they won't use it, rendering our weeks of work on the dashboard useless. 
 
-### Risk 2: [Risk ID and short name]
+### Risk 2: [R2 Competition]
 
-- **Risk (CTC):** [Copy the CTC statement from the risk register.]
-- **Exposure:** [Exposure in days]
-- **Why it ranks among the highest:** [Explain why this risk has a high exposure or could significantly affect the feature.]
+- **Risk (CTC):** Given that other apps already offer chore management features, then there is concern that users may prefer those apps because they offer more features.
+- **Exposure:** 4.5
+- **Why it ranks among the highest:** Sudden competition could result in our users being led away, especially if they have better features than us. 
 
-### Risk 3: [Risk ID and short name]
+### Risk 3: [R3 Previous Team Code]
 
-- **Risk (CTC):** [Copy the CTC statement from the risk register.]
-- **Exposure:** [Exposure in days]
-- **Why it ranks among the highest:** [Explain why this risk has a high exposure or could significantly affect the feature.]
-
-[If the team selected 4 or 5 risks above the cutoff, add the additional risks here.]
+- **Risk (CTC):** Given that the Roommate Chore Manager project was inherited from the previous team and some features are not implemented fully, then there is concern that the new added feature will require additional changes to existing code and delay development.
+- **Exposure:** 1.8
+- **Why it ranks among the highest:** We would have to spend additional time to correct these oversights on top of the time already spent working on the project.
 
 ---
 
