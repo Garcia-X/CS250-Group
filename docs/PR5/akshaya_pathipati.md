@@ -12,15 +12,6 @@
 - **Cost:** 2 days
 - **Exposure:** .3 x 2 = .6 days
 
-### RMMM (Complete only if this risk is above the cutoff and assigned to you)
-
-- **Owner:** [Your full name]
-- **Response:** [Avoid / Transfer / Mitigate / Accept / Escalate]
-- **Mitigation:** [What will you do now to reduce the risk?]
-- **Monitoring:** [What warning signs or triggers will you watch for?]
-- **Management:** [What will you do if the risk happens?]
-- **Status:** [Open / Watching / Closed / Became an issue]
-
 ## Risk 2
 
 - **Category:** Business
@@ -32,12 +23,12 @@
 
 ### RMMM (Complete only if this risk is above the cutoff and assigned to you)
 
-- **Owner:** [Your full name]
-- **Response:** [Avoid / Transfer / Mitigate / Accept / Escalate]
-- **Mitigation:** [What will you do now to reduce the risk?]
-- **Monitoring:** [What warning signs or triggers will you watch for?]
-- **Management:** [What will you do if the risk happens?]
-- **Status:** [Open / Watching / Closed / Became an issue]
+- **Owner:** Akshaya Pathipati
+- **Response:** Mitigate
+- **Mitigation:** Put out a survey for what features and fuctionality roommates would want ia a chore manager. 
+- **Monitoring:** Roommates repeatedly transfering from our app to another one with the same purpose that is better suited for their needs 
+- **Management:** Implement some of the most requested features and advertize it
+- **Status:** Open
 
 ## AI Disclosure
 
