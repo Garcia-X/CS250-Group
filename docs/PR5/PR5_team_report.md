@@ -104,7 +104,6 @@ Explain who will build each part of the feature between PR5 and the December 10 
 
 | Feature Part / Task | Assigned Owner | Planned Work |
 |---|---|---|
- 
 | Create dashboard | Oliver Beutz | The UI for a dashboard at the dashboard.html link the previous group has specified |
 | Create chore | Akshaya Pathipati | Displayable icons for the dashboard with names and descriptions, instructions, due dates, and assignees |
 | Delete chore | Katie Le | Removing the chore form the database and the dashboard |
