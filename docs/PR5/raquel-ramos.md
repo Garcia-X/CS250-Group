@@ -15,14 +15,6 @@ then there is concern that delays in one task could prevent other team members f
 - **Cost:** 3 days
 - **Exposure:** 1.5 days
 
-### RMMM (Complete only if this risk is above the cutoff and assigned to you)
-
-- **Owner:** Raquel Ramos
-- **Response:** Mitigate
-- **Mitigation:** We already assigned tasks. Start working on the dashboard first so the other features can be developed without waiting too long.
-- **Monitoring:** Be on the look out for tasks that are taking longer than expected.
-- **Management:** If a task is delayed focus on the most important one first so we don't get overwhelm.
-- **Status:** Open
 
 ## Risk 2
 
