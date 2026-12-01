@@ -15,14 +15,6 @@
 - **Cost:** 2
 - **Exposure:** [Probability × Cost = Result in days] 0.5 * 2 = 1 day
 
-### RMMM (Complete only if this risk is above the cutoff and assigned to you)
-
-- **Owner:** [Your full name]
-- **Response:** [Avoid / Transfer / Mitigate / Accept / Escalate]
-- **Mitigation:** [What will you do now to reduce the risk?]
-- **Monitoring:** [What warning signs or triggers will you watch for?]
-- **Management:** [What will you do if the risk happens?]
-- **Status:** [Open / Watching / Closed / Became an issue]
 
 ## Risk 2
 
@@ -35,17 +27,14 @@
 
 ### RMMM (Complete only if this risk is above the cutoff and assigned to you)
 
-- **Owner:** [Your full name]
-- **Response:** [Avoid / Transfer / Mitigate / Accept / Escalate]
-- **Mitigation:** [What will you do now to reduce the risk?]
-- **Monitoring:** [What warning signs or triggers will you watch for?]
-- **Management:** [What will you do if the risk happens?]
-- **Status:** [Open / Watching / Closed / Became an issue]
+- **Owner:** Katie Le
+- **Response:** Mitigate
+- **Mitigation:** Review the existing backend and database code before implemented new code. Additionally, identify existing paths and database structure that the feature depends on. 
+- **Monitoring:** Watch for undocumented code, unexpected errors, and problems when implementing parts of the new feature. 
+- **Management:** If inherited code causes delays, figure out the issue and make necessary changes to the code.
+- **Status:** Open
 
-## Additional Risks
-
-Copy the Risk 1 or Risk 2 format for every additional risk. Each student must identify at least two risks.
 
 ## AI Disclosure
 
-[If AI was used, briefly explain how it helped you with this assignment and how you reviewed or modified its suggestions.]
+AI was used for formatting. 
