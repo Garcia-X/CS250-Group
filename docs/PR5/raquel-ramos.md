@@ -15,7 +15,7 @@ then there is concern that delays in one task could prevent other team members f
 - **Cost:** 3 days
 - **Exposure:** 1.5 days
 
-### RMMM (Complete only if this risk is above the cutoff and assigned to you)
+### RMMM 
 
 - **Owner:** Raquel Ramos
 - **Response:** Mitigate
@@ -34,7 +34,7 @@ then there is concern that users may prefer those apps because they offer more f
 - **Cost:** 5 days
 - **Exposure:** 4.5 days
 
-### RMMM (Complete only if this risk is above the cutoff and assigned to you)
+### RMMM 
 
 - **Owner:** Raquel Ramos
 - **Response:** Accept
