@@ -15,6 +15,14 @@ then there is concern that delays in one task could prevent other team members f
 - **Cost:** 3 days
 - **Exposure:** 1.5 days
 
+### RMMM 
+
+- **Owner:** Raquel Ramos
+- **Response:** Mitigate
+- **Mitigation:** We already assigned tasks. Start working on the dashboard first so the other features can be developed without waiting too long.
+- **Monitoring:** Be on the look out for tasks that are taking longer than expected.
+- **Management:** If a task is delayed focus on the most important one first so we don't get overwhelm.
+- **Status:** Open
 
 ## Risk 2
 
@@ -25,6 +33,15 @@ then there is concern that users may prefer those apps because they offer more f
 - **Impact:** 4 (Negligible)
 - **Cost:** 5 days
 - **Exposure:** 4.5 days
+
+### RMMM 
+
+- **Owner:** Raquel Ramos
+- **Response:** Accept
+- **Mitigation:** Keep the project focused on the agreed requirements instead of trying to add extra features to compete with other apps.
+- **Monitoring:** Pay attention to feedback about missing features and make sure the team stays within the agreed project scope.
+- **Management:** If users want additional features, document their suggestions as possible future improvements instead of adding them to the current project.
+- **Status:** Open
 
 ## AI Disclosure
 
