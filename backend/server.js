@@ -7,6 +7,8 @@ const express = require("express");
 const app = express();
 const path = require("path");
 
+const savedHouseholdCode = ""
+
 app.use(express.json());
 
 const supabase = createClient(
@@ -31,6 +33,10 @@ async function checkMembership(userID, householdID) {
 }
 //Serve static frontend files
 app.use(express.static(path.join(__dirname, "../frontend")));
+
+app.get("/dashboard", (req, res) => {
+    res.sendFile(path.join(__dirname, "../frontend/dashboard.html"));
+});
 
 //creates household
 app.post("/api/household", async (req, res) => {
@@ -110,6 +116,9 @@ app.post("/api/household", async (req, res) => {
         console.log(memberError);
         return res.status(500).json({ error: "This server failed the connection between node express and Supabase" });
     }
+
+    savedHouseholdCode = householdCode;
+
     res.status(201).json({ Household: householdData[0], User: userData[0], members: memberData[0] });
     console.log(householdData[0], userData[0], memberData[0]);
 
@@ -242,6 +251,38 @@ app.delete("/api/household/households", async (req, res) => {
     console.log(householdData[0]);
 });
 
+app.get("/api/chores", async (req, res) => {
+    if(!savedHouseholdCode){
+        console.log("You are not logged in to a household")
+        return res.status(401).json({error: "Household code not found"})
+    }
+    console.log("Found household code")
+    const { data: household, error: householdError } = await supabase
+        .from('Household')
+        .eq('householdCode', savedHouseholdCode)
+        .select();
+    
+    if(householdError){
+        console.log(householdError);
+        return res.status(500).json({ error: "This server failed the connection between node express and Supabase"});
+    }
+    if(!household){
+        console.log("Cannot find household");
+        return res.status(500).json({ error: "Cannot find household"});
+    }
+    console.log("Found household")
+    const { data: chores, error: choreError } = await supabase
+        .from('Chore')
+        .eq('household', household)
+        .select();
+
+    if(choreError){
+        console.log(choreError);
+        return res.status(500).json({ error: "This server failed the connection between node express and Supabase"});
+    }
+    console.log("Found chores")
+    return chores;
+})
 
 if (require.main === module) {
     app.listen(PORT, () => {
