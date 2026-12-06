@@ -194,6 +194,41 @@ app.post("/api/household/join", async (req, res) => {
     console.log(householdCodeData[0], userData[0], memberData[0]);
 });
 
+app.post("/api/household/chore", async (req, res) => {
+    const { choreTitle } = req.body || {};
+
+    if (typeof choreTitle !== "string" || choreTitle.trim().length === 0) {
+        return res.status(400).json({
+            error: "Chore title must be a non-empty string."
+        });
+    }
+
+    if (choreTitle.trim().length > 50) {
+        return res.status(400).json({
+            error: "Chore title must be a string with at most 50 characters."
+        });
+    }
+
+    const { data: choreData, error: choreError } = await supabase
+        .from("Chore")
+        .insert([
+            {
+                title: title.trim()
+            }
+        ])
+        .select();
+
+    if (choreError) {
+        console.log(choreError);
+        return res.status(500).json({
+            error: "This server failed the connection between node express and Supabase"
+        });
+    }
+
+    res.status(201).json({ Chore: choreData[0] });
+    console.log(choreData[0]);
+});
+
 app.get("/api/household/:householdID/:userID", async (req, res) => {
     const { householdID, userID } = req.params;
 
