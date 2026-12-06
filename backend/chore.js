@@ -1,4 +1,4 @@
-class Chore {
+class chore {
     household;
     title;              
     doBy;            
