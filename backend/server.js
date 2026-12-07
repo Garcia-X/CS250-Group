@@ -257,26 +257,23 @@ app.get("/api/household/:householdID/:userID", async (req, res) => {
 });
 
 app.delete("/api/household/households", async (req, res) => {
-    const { householdName } = req.body || {};
-    if (typeof householdName !== "string" || householdName.trim().length ===0) {
-        return res.status(400).json({error: "Household name must be a non-empty string."});
-    }
+    const { householdCode } = req.body || {};
+
     const { data: householdData, error: householdError } = await supabase
         .from('Household')
         .delete()
-        .eq('name', householdName.trim())
+        .eq('householdCode', householdCode.trim())
         .select();
     if (householdError) {
         console.log(householdError);
-        return res.status(500).json({ error: "This server failed the connection between node express and Supabase"});
+        return res.status(500).json({ error: "This server failed the connection between node express and Supabase" });
     }
-    if(householdData.length == 0){
-        return res.status(404).json({ error: "Household doesn't exist"});
+    if (householdData.length == 0) {
+        return res.status(404).json({ error: "Household doesn't exist" });
     }
-    res.status(200).json({Household: householdData[0]});
+    res.status(200).json({ Household: householdData[0] });
     console.log(householdData[0]);
 });
-
 
 if (require.main === module) {
     app.listen(PORT, () => {
