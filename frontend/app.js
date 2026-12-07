@@ -84,8 +84,10 @@ document.getElementById("createForm").addEventListener("submit", async function(
     }
 });
 
-document.getElementById("delete").addEventListener("click", async function (event) {
+document.getElementById("deleteForm").addEventListener("submit", async function (event) {
     event.preventDefault();
+
+    const householdCode = document.getElementById("deleteHouseholdCode").value;
 
     try {
         const response = await fetch("/api/household/households", {
@@ -93,7 +95,6 @@ document.getElementById("delete").addEventListener("click", async function (even
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 householdCode: householdCode,
-                username: username
             })
         });
 
