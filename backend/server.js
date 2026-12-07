@@ -7,6 +7,8 @@ const express = require("express");
 const app = express();
 const path = require("path");
 
+let savedHouseholdID = ""
+
 app.use(express.json());
 
 const supabase = createClient(
@@ -31,6 +33,10 @@ async function checkMembership(userID, householdID) {
 }
 //Serve static frontend files
 app.use(express.static(path.join(__dirname, "../frontend")));
+
+app.get("/dashboard", (req, res) => {
+    res.sendFile(path.join(__dirname, "../frontend/dashboard.html"));
+});
 
 //creates household
 app.post("/api/household", async (req, res) => {
@@ -110,6 +116,9 @@ app.post("/api/household", async (req, res) => {
         console.log(memberError);
         return res.status(500).json({ error: "This server failed the connection between node express and Supabase" });
     }
+
+    savedHouseholdID = householdData[0].householdID;
+
     res.status(201).json({ Household: householdData[0], User: userData[0], members: memberData[0] });
     console.log(householdData[0], userData[0], memberData[0]);
 
@@ -152,13 +161,13 @@ app.post("/api/household/join", async (req, res) => {
 
     // Insert user
     const { data: userData, error: userError } = await supabase
-    .from("User")
-    .insert([
-        {
-            name: username.trim()
-        }
-    ])
-    .select();
+        .from("User")
+        .insert([
+            {
+                name: username.trim()
+            }
+        ])
+        .select();
 
     if (userError) {
         console.log(userError);
@@ -169,14 +178,14 @@ app.post("/api/household/join", async (req, res) => {
 
     // Insert member
     const { data: memberData, error: memberError } = await supabase
-    .from("members")
-    .insert([
-        {
-            user_id: userData[0].user_id,
-            householdID: householdCodeData[0].householdID
-        }
-    ])
-    .select();
+        .from("members")
+        .insert([
+            {
+                user_id: userData[0].user_id,
+                householdID: householdCodeData[0].householdID
+            }
+        ])
+        .select();
 
     if (memberError) {
         console.log(memberError);
@@ -190,6 +199,8 @@ app.post("/api/household/join", async (req, res) => {
         User: userData[0],
         members: memberData[0]
     });
+
+    savedHouseholdID = householdCodeData[0].householdID;
 
     console.log(householdCodeData[0], userData[0], memberData[0]);
 });
@@ -242,6 +253,24 @@ app.delete("/api/household/households", async (req, res) => {
     console.log(householdData[0]);
 });
 
+app.get("/api/chores", async (req, res) => {
+    if(!savedHouseholdID){
+        console.log("You are not logged in to a household")
+        return res.status(401).json({error: "Household code not found"})
+    }
+    
+    const { data: chores, error: choreError } = await supabase
+        .from('Chore')
+        .select('*')
+        .eq('householdid', savedHouseholdID);
+
+    if(choreError){
+        console.log(choreError);
+        return res.status(500).json({ error: "This server failed the connection between node express and Supabase"});
+    }
+    
+    return res.status(200).json({ chores });
+})
 
 if (require.main === module) {
     app.listen(PORT, () => {
