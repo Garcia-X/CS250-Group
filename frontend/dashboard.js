@@ -49,9 +49,6 @@ async function renderDashboard() {
     root.appendChild(message);
 
     await fetchChores();
-    if(loading){
-        //idk
-    }
     if(error.length > 0){
         message.textContent = error;
         return;
@@ -87,3 +84,4 @@ async function renderDashboard() {
 }
 
 renderDashboard();
+module.exports = { renderDashboard }
