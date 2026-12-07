@@ -5,10 +5,6 @@
 beforeEach(() => {
     document.body.innerHTML = `<div id="root"></div>`;
     jest.resetModules();
-    ({ fetchChores, renderDashboard } = require("./dashboard"));
-});
-
-test("chores render", async () => {
     global.fetch = jest.fn(async () =>
         Promise.resolve({
             ok: true,
@@ -24,6 +20,10 @@ test("chores render", async () => {
                 })
         })
     );
+    ({ fetchChores, renderDashboard } = require("./dashboard"));
+});
+
+test("chores render", async () => {
     const { renderDashboard } = require("./dashboard.js");
     await renderDashboard();
     expect(document.querySelector("h3").textContent).toBe("TestChore");
