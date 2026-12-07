@@ -285,7 +285,39 @@ app.delete("/api/household/households", async (req, res) => {
     res.status(200).json({ Household: householdData[0] });
     console.log(householdData[0]);
 });
+//delete a chore from the household
+app.delete("/api/household/chore", async (req, res) => {
+    const { choreid } = req.params;
+    const { householdID, userID } = req.body || {};
 
+    //check all required info was provided
+    if (!choreid || !householdID || !userID) {
+        return res.status(400).json({ error: "Missing required information." });
+    }
+    //check if user belongs to the household
+    const isMember = await checkMembership(userID, householdID);
+
+    if(!isMember) {
+        return res.status(403).json({ error: "Access denied. User does not belong to this household." });
+    }
+
+    //delete the chore using the choreID and householdID
+    const { data, error} = await supabase
+        .from("Chore")
+        .delete()
+        .eq("choreid", choreid)
+        .eq("householdid", householdID)
+        .select();
+    if (error) {
+        console.log(error);
+        return res.status(500).json({ error: "Failed to delete chore" });
+    }
+    //check if matching chore is found
+    if (!data || data.length === 0) {
+        return res.status(404).json({ error: "Chore not found." });
+    }
+    return res.status(200).json({ Chore: data[0] });
+});
 if (require.main === module) {
     app.listen(PORT, () => {
         console.log(`Server running on http://localhost:${PORT}`);
