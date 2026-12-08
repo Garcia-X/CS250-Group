@@ -66,6 +66,9 @@ document.getElementById("createForm").addEventListener("submit", async function(
             showMessage(data.error || "Could not create household.", "error");
             return;
         }
+        //save ID to dashboard.js
+        sessionStorage.setItem("householdID", data.Household.householdID);
+        sessionStorage.setItem("userID", data.User.user_id);
 
         showMessage(
             "Household created! Name: " + data.Household.name +
@@ -84,8 +87,10 @@ document.getElementById("createForm").addEventListener("submit", async function(
     }
 });
 
-document.getElementById("delete").addEventListener("click", async function (event) {
+document.getElementById("deleteForm").addEventListener("submit", async function (event) {
     event.preventDefault();
+
+    const householdCode = document.getElementById("deleteHouseholdCode").value;
 
     try {
         const response = await fetch("/api/household/households", {
@@ -93,7 +98,6 @@ document.getElementById("delete").addEventListener("click", async function (even
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 householdCode: householdCode,
-                username: username
             })
         });
 
@@ -145,7 +149,10 @@ document.getElementById("joinForm").addEventListener("submit", async function(ev
             showMessage(data.error || "Could not join household.", "error");
             return;
         }
-
+        
+        //save ID to dashboard.js
+        sessionStorage.setItem("householdID", data.Household.householdID);
+        sessionStorage.setItem("userID", data.User.user_id);
         showMessage(
             "Joined household! Name: " + data.Household.name +
             " | ID: " + data.Household.householdID +

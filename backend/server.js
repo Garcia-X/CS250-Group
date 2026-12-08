@@ -205,6 +205,48 @@ app.post("/api/household/join", async (req, res) => {
     console.log(householdCodeData[0], userData[0], memberData[0]);
 });
 
+app.post("/api/household/chore", async (req, res) => {
+    const { choreTitle, householdID } = req.body || {};
+
+    if (typeof choreTitle !== "string" || choreTitle.trim().length === 0) {
+        return res.status(400).json({
+            error: "Chore title must be a non-empty string."
+        });
+    }
+
+    if (choreTitle.trim().length > 50) {
+        return res.status(400).json({
+            error: "Chore title must be a string with at most 50 characters."
+        });
+    }
+
+    if (!householdID) {
+        return res.status(400).json({
+            error: "Household ID is required."
+        });
+    }
+
+    const { data: choreData, error: choreError } = await supabase
+        .from("Chore")
+        .insert([
+            {
+                title: choreTitle.trim(),
+                householdid: householdID
+}
+        ])
+        .select();
+
+    if (choreError) {
+        console.log(choreError);
+        return res.status(500).json({
+            error: "This server failed the connection between node express and Supabase"
+        });
+    }
+
+    res.status(201).json({ Chore: choreData[0] });
+    console.log(choreData[0]);
+});
+
 app.get("/api/household/:householdID/:userID", async (req, res) => {
     const { householdID, userID } = req.params;
 
@@ -233,49 +275,135 @@ app.get("/api/household/:householdID/:userID", async (req, res) => {
 });
 
 app.delete("/api/household/households", async (req, res) => {
-    const { householdName } = req.body || {};
-    if (typeof householdName !== "string" || householdName.trim().length ===0) {
-        return res.status(400).json({error: "Household name must be a non-empty string."});
-    }
+    const { householdCode } = req.body || {};
+
     const { data: householdData, error: householdError } = await supabase
         .from('Household')
         .delete()
-        .eq('name', householdName.trim())
+        .eq('householdCode', householdCode.trim())
         .select();
     if (householdError) {
         console.log(householdError);
-        return res.status(500).json({ error: "This server failed the connection between node express and Supabase"});
+        return res.status(500).json({ error: "This server failed the connection between node express and Supabase" });
     }
-    if(householdData.length == 0){
-        return res.status(404).json({ error: "Household doesn't exist"});
+    if (householdData.length == 0) {
+        return res.status(404).json({ error: "Household doesn't exist" });
     }
-    res.status(200).json({Household: householdData[0]});
+    res.status(200).json({ Household: householdData[0] });
     console.log(householdData[0]);
 });
+//delete a chore from the household
+app.delete("/api/household/chore/:choreid", async (req, res) => {
+    const { choreid } = req.params;
+    const { householdID, userID } = req.body || {};
 
+    //check all required info was provided
+    if (!choreid || !householdID || !userID) {
+        return res.status(400).json({ error: "Missing required information." });
+    }
+    //check if user belongs to the household
+    const isMember = await checkMembership(userID, householdID);
+
+    if(!isMember) {
+        return res.status(403).json({ error: "Access denied. User does not belong to this household." });
+    }
+
+    //delete the chore using the choreID and householdID
+    const { data, error} = await supabase
+        .from("Chore")
+        .delete()
+        .eq("choreid", choreid)
+        .eq("householdid", householdID)
+        .select();
+    if (error) {
+        console.log(error);
+        return res.status(500).json({ error: "Failed to delete chore" });
+    }
+    //check if matching chore is found
+    if (!data || data.length === 0) {
+        return res.status(404).json({ error: "Chore not found." });
+    }
+    return res.status(200).json({ Chore: data[0] });
+});
+
+// Mark chore as complete
+app.put("/api/household/chore/:choreid/complete", async (req, res) => {
+    const { choreid } = req.params;
+    const { householdID, userID } = req.body || {};
+
+    if (!choreid || !householdID || !userID) {
+        return res.status(400).json({
+            error: "Missing required information."
+        });
+    }
+
+    const isMember = await checkMembership(userID, householdID);
+
+    if (!isMember) {
+        return res.status(403).json({
+            error: "Access denied."
+        });
+    }
+
+    // Update chore
+    const { data, error } = await supabase
+        .from("Chore")
+        .update({
+            completed: true
+        })
+        .eq("choreid", choreid)
+        .eq("householdid", householdID)
+        .eq("completed", false)
+        .select()
+        .maybeSingle();
+
+    if (error) {
+        console.log(error);
+        return res.status(500).json({
+            error: "Could not complete chore."
+        });
+    }
+
+    if (!data) {
+        return res.status(404).json({
+            error: "Chore not found or already completed."
+        });
+    }
+
+    return res.status(200).json({
+        message: "Chore completed successfully.",
+        Chore: data
+    });
+});
+
+
+//get all chores for one household
 app.get("/api/chores", async (req, res) => {
-    if(!savedHouseholdID){
-        console.log("You are not logged in to a household")
-        return res.status(401).json({error: "Household code not found"})
-    }
-    
-    const { data: chores, error: choreError } = await supabase
-        .from('Chore')
-        .select('*')
-        .eq('householdid', savedHouseholdID);
+    const { householdID, userID } = req.query;
 
-    if(choreError){
-        console.log(choreError);
-        return res.status(500).json({ error: "This server failed the connection between node express and Supabase"});
+    if (!householdID || !userID) {
+        return res.status(400).json({ error: "Missing required information." });
     }
+    const isMember = await checkMembership(userID, householdID);
     
-    return res.status(200).json({ chores });
-})
+    if(!isMember) {
+        return res.status(403).json({ error: "Access denied. User does not belong to this household." });
+    }
+    const { data, error } = await supabase
+        .from("Chore")
+        .select("*")
+        .eq("householdid", householdID);
+    
+    if (error) {
+        console.log(error);
+        return res.status(500).json({ error: "This server failed the connection between node express and Supabase" });
+    }
+    return res.status(200).json({ chores: data });
+});
 
 if (require.main === module) {
     app.listen(PORT, () => {
         console.log(`Server running on http://localhost:${PORT}`);
     });
 }
-
 module.exports = app;
