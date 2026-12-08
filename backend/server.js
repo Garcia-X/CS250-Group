@@ -326,15 +326,64 @@ app.delete("/api/household/chore/:choreid", async (req, res) => {
     return res.status(200).json({ Chore: data[0] });
 });
 
+// Mark chore as complete
+app.put("/api/household/chore/:choreid/complete", async (req, res) => {
+    const { choreid } = req.params;
+    const { householdID, userID } = req.body || {};
+
+    if (!choreid || !householdID || !userID) {
+        return res.status(400).json({
+            error: "Missing required information."
+        });
+    }
+
+    const isMember = await checkMembership(userID, householdID);
+
+    if (!isMember) {
+        return res.status(403).json({
+            error: "Access denied."
+        });
+    }
+
+    // Update chore
+    const { data, error } = await supabase
+        .from("Chore")
+        .update({
+            completed: true
+        })
+        .eq("choreid", choreid)
+        .eq("householdid", householdID)
+        .eq("completed", false)
+        .select()
+        .maybeSingle();
+
+    if (error) {
+        console.log(error);
+        return res.status(500).json({
+            error: "Could not complete chore."
+        });
+    }
+
+    if (!data) {
+        return res.status(404).json({
+            error: "Chore not found or already completed."
+        });
+    }
+
+    return res.status(200).json({
+        message: "Chore completed successfully.",
+        Chore: data
+    });
+});
+
+
 //get all chores for one household
 app.get("/api/chores", async (req, res) => {
     const { householdID, userID } = req.query;
 
-    //check all required info was provided
     if (!householdID || !userID) {
         return res.status(400).json({ error: "Missing required information." });
     }
-    //check if user belongs to the household
     const isMember = await checkMembership(userID, householdID);
     
     if(!isMember) {
@@ -351,6 +400,7 @@ app.get("/api/chores", async (req, res) => {
     }
     return res.status(200).json({ chores: data });
 });
+
 if (require.main === module) {
     app.listen(PORT, () => {
         console.log(`Server running on http://localhost:${PORT}`);
