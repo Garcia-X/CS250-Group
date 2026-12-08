@@ -66,6 +66,34 @@ async function deleteChore(button) {
     }   
 }
 
+
+ // Mark chore as complete
+async function markComplete(button) {
+    try {
+        const response = await fetch(`/api/household/chore/${encodeURIComponent(button.dataset.choreid)}/complete`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                householdID: householdID,
+                userID: userID
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not complete chore.");
+        }
+
+        // refresh dashboard to move chore to Completed
+        await renderDashboard();
+
+    } catch (error) {
+        alert(error.message || "Could not connect to the server.");
+    }
+}
+
+
 async function fetchChores (){
     setLoading(true);
     setError("");
@@ -156,43 +184,60 @@ async function renderDashboard() {
     }else{
         message?.remove()
         
-        chores.forEach((chore) => {
-            const choreElement = document.createElement("article");
-            choreElement.className = "chore";
-
-            const title = document.createElement("h3");
-            title.textContent = chore.title;
-            choreElement.appendChild(title);
-
-            if (chore.description && chore.description.length > 0) {
-                const description = document.createElement("p");
-                description.textContent = chore.description;
-                choreElement.appendChild(description);
-            }
-
-            const button = document.createElement("button");
-            button.type = "button"
-            button.addEventListener("click", () => {
-                markComplete(button);
-            });
-            button.textContent = "Mark as Complete"
-            choreElement.appendChild(button);
-
-            //add delete button
-            const deleteButton = document.createElement("button");
-            deleteButton.type = "button"
-            deleteButton.textContent = "Delete"
-            deleteButton.dataset.choreid = chore.choreid;
-            //delete the chore when button is clicked
-            deleteButton.addEventListener("click", () => {
-                deleteChore(deleteButton);
-            });
-
-            choreElement.appendChild(deleteButton);
-
-            root.appendChild(choreElement);
-        });
     }
+
+     // Display chores that are not completed
+    chores.filter(chore => !chore.completed).forEach((chore) => {
+        const choreElement = document.createElement("article");
+        choreElement.className = "chore";
+
+        const title = document.createElement("h3");
+        title.textContent = chore.title;
+        choreElement.appendChild(title);
+
+        // Mark as Complete button
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Mark as Complete";
+        button.dataset.choreid = chore.choreid;
+
+        button.addEventListener("click", () => {
+            markComplete(button);
+        });
+
+        choreElement.appendChild(button);
+
+        // Delete button
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.dataset.choreid = chore.choreid;
+
+        deleteButton.addEventListener("click", () => {
+            deleteChore(deleteButton);
+        });
+
+        choreElement.appendChild(deleteButton);
+
+        root.appendChild(choreElement);
+    });
+
+    // Completed heading
+    const completedHeading = document.createElement("h2");
+    completedHeading.textContent = "Completed";
+    root.appendChild(completedHeading);
+
+    // Display only completed chores
+    chores.filter(chore => chore.completed).forEach((chore) => {
+        const choreElement = document.createElement("article");
+        choreElement.className = "chore";
+
+        const title = document.createElement("h3");
+        title.textContent = chore.title;
+        choreElement.appendChild(title);
+
+        root.appendChild(choreElement);
+    });
 }
 
 renderDashboard();
