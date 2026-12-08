@@ -6,6 +6,15 @@ require("dotenv").config({
 const request = require("supertest");
 const server = require("./server");
 
+test("Unit test with server: Accessing chores while not logged", async () => {
+    server.savedHouseholdID = "";
+    
+    const response = await request(server)
+        .get("/api/chores")
+
+    expect(response.status).toBe(401);
+})
+
 test("Integration test with server: Household Name", async () => {
     const householdName = "testHouse";
     const username = "person1";

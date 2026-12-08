@@ -118,14 +118,26 @@
             </form>
         </div>
 
+        <div id="deleteTab" class="tab-content">
+            <h2>Delete a Household</h2>
+            <form id="deleteForm">
+                <label for="deleteHouseholdCode">Household code:</label>
+                <input type="text" id="deleteHouseholdCode" required>
+
+                <button type="submit">Delete Household</button>
+            </form>
+        </div>
+
         <div id="message" class="message"></div>
         <a id="dashboardLink" class="dashboard-link" href="dashboard.html">Go to Household Dashboard</a>
 
         <footer class="footer">
             <button class="tab-button active" data-tab="createTab">Create Household</button>
             <button class="tab-button" data-tab="joinTab">Join Household</button>
+            <button class="tab-button" data-tab="deleteTab">Delete Household</button>
         </footer>
     </div>
+
     <script type="module" src="./app.js"></script>
 </body>
 
