@@ -56,6 +56,7 @@ async function renderDashboard() {
         message.textContent = "No chores yet. Enjoy your day off!";
         return;
     }else{
+        message?.remove();
         chores.filter((chore) => !chore.isComplete).forEach((chore) => {
             const choreElement = document.createElement("article");
             choreElement.className = "chore";
