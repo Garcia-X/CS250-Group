@@ -66,6 +66,9 @@ document.getElementById("createForm").addEventListener("submit", async function(
             showMessage(data.error || "Could not create household.", "error");
             return;
         }
+        //save ID to dashboard.js
+        sessionStorage.setItem("householdID", data.Household.householdID);
+        sessionStorage.setItem("userID", data.User.user_id);
 
         showMessage(
             "Household created! Name: " + data.Household.name +
@@ -146,7 +149,10 @@ document.getElementById("joinForm").addEventListener("submit", async function(ev
             showMessage(data.error || "Could not join household.", "error");
             return;
         }
-
+        
+        //save ID to dashboard.js
+        sessionStorage.setItem("householdID", data.Household.householdID);
+        sessionStorage.setItem("userID", data.User.user_id);
         showMessage(
             "Joined household! Name: " + data.Household.name +
             " | ID: " + data.Household.householdID +
