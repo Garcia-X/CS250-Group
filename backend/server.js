@@ -119,11 +119,10 @@ app.post("/api/household", async (req, res) => {
 
     savedHouseholdID = householdData[0].householdID;
 
-    res.status(201).json({ Household: householdData[0], User: userData[0], members: memberData[0] });
     console.log(householdData[0], userData[0], memberData[0]);
-
-
+    return res.status(201).json({ Household: householdData[0], User: userData[0], members: memberData[0] });
 });
+
  //join existing household
 app.post("/api/household/join", async (req, res) => {
     const { householdCode, username } = req.body || {};
@@ -232,7 +231,7 @@ app.post("/api/household/chore", async (req, res) => {
             {
                 title: choreTitle.trim(),
                 householdid: householdID
-}
+            }
         ])
         .select();
 
@@ -276,12 +275,13 @@ app.get("/api/household/:householdID/:userID", async (req, res) => {
 
 app.delete("/api/household/households", async (req, res) => {
     const { householdCode } = req.body || {};
-
+    console.log("server " + householdCode)
     const { data: householdData, error: householdError } = await supabase
         .from('Household')
         .delete()
         .eq('householdCode', householdCode.trim())
         .select();
+    
     if (householdError) {
         console.log(householdError);
         return res.status(500).json({ error: "This server failed the connection between node express and Supabase" });
@@ -289,9 +289,10 @@ app.delete("/api/household/households", async (req, res) => {
     if (householdData.length == 0) {
         return res.status(404).json({ error: "Household doesn't exist" });
     }
-    res.status(200).json({ Household: householdData[0] });
     console.log(householdData[0]);
+    return res.status(200).json({ Household: householdData[0] });
 });
+
 //delete a chore from the household
 app.delete("/api/household/chore/:choreid", async (req, res) => {
     const { choreid } = req.params;
@@ -382,7 +383,7 @@ app.get("/api/chores", async (req, res) => {
     const { householdID, userID } = req.query;
 
     if (!householdID || !userID) {
-        return res.status(400).json({ error: "Missing required information." });
+        return res.status(401).json({ error: "Missing required information." });
     }
     const isMember = await checkMembership(userID, householdID);
     

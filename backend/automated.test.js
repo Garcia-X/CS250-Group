@@ -5,7 +5,6 @@ const app = require("./server");
 test("Testing the API endpoints and the HTTP", async () => {
     let response = await request(app)
         .post("/api/household")
-        
         .send({ householdName: "Test Household", username: "Test" });
     
     expect(response.statusCode).toBe(201);
@@ -24,16 +23,16 @@ test("Testing the API endpoints and the HTTP", async () => {
         householdID: expect.any(String)
       }
     });
-    
+    code = response.body.Household.householdCode;
+    console.log("automated: " + code);
     response = await request(app)
-        .delete("/api/household/households")
-
-        .send({ householdName: "Test Household" });
+        .delete(`/api/household/households/`)
+        .send(code);
     
     expect(response.statusCode).toBe(200);
     expect(response.body).toEqual({
         Household:  {
-            householdCode: expect.any(String),
+            householdCode: code,
             householdID: expect.any(String),
             name: "Test Household",
         }
