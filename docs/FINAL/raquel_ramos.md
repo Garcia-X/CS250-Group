@@ -33,6 +33,7 @@ I created at least two tests to verify the Complete Chore feature based on the P
 - Checks that the backend returns a 400 error when required information is missing.
 
 **Acceptance Criterion:** The chores added to the household should sill be there when the user log out and logs back in.
+
 **Before implementation:**
 
 ![Test 2 Before](screenshots/raquel_ramos_test2_before.png)
