@@ -28,3 +28,41 @@ test("Integration test with server: Household Name", async () => {
 
     expect(response.body.Household.name).toBe(householdName);
 });
+
+test("Household ID is Required", async () => {
+    const householdID = "";
+    const choreTitle = "chore";
+
+    const response = await request(server)
+        .post("/api/household/chore")
+        .send({
+            choreTitle,
+            householdID
+        });
+
+    expect(response.body.error).toBe("Household ID is required.");
+});
+
+test("Non-empty Chore Name is Enforced", async () => {
+    const householdName = "testHouse";
+    const username = "person1";
+
+    const response1 = await request(server)
+        .post("/api/household")
+        .send({
+            householdName,
+            username
+        });
+
+    const householdID = response1.body.Household.householdID;
+    const choreTitle = "";
+
+    const response2 = await request(server)
+        .post("/api/household/chore")
+        .send({
+            choreTitle,
+            householdID
+        });
+
+    expect(response2.body.error).toBe("Chore title must be a non-empty string.");
+});
