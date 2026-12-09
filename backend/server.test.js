@@ -66,3 +66,51 @@ test("Non-empty Chore Name is Enforced", async () => {
 
     expect(response2.body.error).toBe("Chore title must be a non-empty string.");
 });
+
+//delete chore tests
+test("Integration test: Delete a chore", async () => {
+    const householdID = process.env.TEST_HOUSEHOLD_ID;
+    const userID = process.env.TEST_USER_ID;
+    const choreID = process.env.TEST_CHORE_ID_1;
+
+    const response = await request(server)
+        .delete(`/api/household/chore/${choreID}`)
+        .send({
+            householdID,
+            userID
+        });
+
+    expect(response.status).toBe(200);
+    expect(response.body.Chore.choreid).toBe(choreID);
+});
+
+test("Integration test: Deleted chore is removed from chore list", async () => {
+    const householdID = process.env.TEST_HOUSEHOLD_ID;
+    const userID = process.env.TEST_USER_ID;
+    const choreID = process.env.TEST_CHORE_ID_2;
+
+    const response1 = await request(server)
+        .delete(`/api/household/chore/${choreID}`)
+        .send({
+            householdID,
+            userID
+        });
+
+    expect(response1.status).toBe(200);
+
+    const response2 = await request(server)
+        .get("/api/chores")
+        .query({
+            householdID,
+            userID
+        });
+
+    expect(response2.status).toBe(200);
+
+    const deletedChore = response2.body.chores.find(
+        chore => chore.choreid === choreID
+    );
+
+    expect(deletedChore).toBeUndefined();
+});
+
