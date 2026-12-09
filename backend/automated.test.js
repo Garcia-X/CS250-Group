@@ -23,11 +23,10 @@ test("Testing the API endpoints and the HTTP", async () => {
         householdID: expect.any(String)
       }
     });
-    code = response.body.Household.householdCode;
-    console.log("automated: " + code);
+    let code = response.body.Household.householdCode;
     response = await request(app)
         .delete(`/api/household/households/`)
-        .send(code);
+        .send({householdCode: code});
     
     expect(response.statusCode).toBe(200);
     expect(response.body).toEqual({

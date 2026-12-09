@@ -275,7 +275,6 @@ app.get("/api/household/:householdID/:userID", async (req, res) => {
 
 app.delete("/api/household/households", async (req, res) => {
     const { householdCode } = req.body || {};
-    console.log("server " + householdCode)
     const { data: householdData, error: householdError } = await supabase
         .from('Household')
         .delete()
