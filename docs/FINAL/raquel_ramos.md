@@ -11,6 +11,9 @@ I worked on the Complete Chore feature for the Roommate Chore Manager. This feat
 **Merged Pull Request(s):**
 - [Complete Chore Feature - PR #___](https://github.com/Garcia-X/CS250-Group/pull/149)
 
+**Test Code:**
+- [Testing for Mark as Complete___](https://github.com/Garcia-X/CS250-Group/blob/main/backend/markComplete.test.js)
+
 ## 3. My Tests
 
 I created at least two tests to verify the Complete Chore feature based on the PR5 acceptance criteria.
