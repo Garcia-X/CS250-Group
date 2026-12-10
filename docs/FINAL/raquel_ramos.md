@@ -59,7 +59,7 @@ I created at least two tests to verify the Complete Chore feature based on the P
 
 **What I did:** Right now we are not focusing on this risk, since its no relevant to a feature we need. But we are considering what other feature could be added, to make it a better option against other apps.
 
-**Final Status:** Watching 
+**Final Status:** Monitoring
 
 ## 6. AI Disclosure
 
