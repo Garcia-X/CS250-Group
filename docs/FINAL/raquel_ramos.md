@@ -44,7 +44,7 @@ I created at least two tests to verify the Complete Chore feature based on the P
 
 ## 4. Full Suite
 
-- Need final test?????
+- Final test, every test pass.
 
 ![Full Test Suite](screenshots/raquel_ramos_full_suite.png)
 
