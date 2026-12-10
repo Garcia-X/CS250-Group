@@ -13,5 +13,5 @@ Test2's criterion is that renderDashboard() renders a given chore when supplied.
 ![oliver_beutz_full_suite](screenshots/oliver_beutz_full_suite.png)\
 No tests fail.
 5. My Risk:\
-We accepted both R5 and R8. They remain open and untriggered.
+I accepted both R5 and R8. They remain untriggered. I updated them to closed.
 6. AI disclosure note: ChatGPT 5.6 Luna Codex and Gemini sponsored this project, especially the testing. I was able to do most without help.

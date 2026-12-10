@@ -23,10 +23,10 @@ Risks above this line are the highest-priority risks and require a complete RMMM
 
 | ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure (days) | Response | Trigger | Owner | Status |
 |---|---|---|---:|---|---:|---:|---|---|---|---|
-| R5 | Given that it's difficult to write tests, then there is concern that we attempt all of them at the end of the sprint. | Project | 0.4 | 2 | 3 | 1.2 | Accept | During developement, lines that previously functioned fail and we have no idea why | Oliver | Open |
+| R5 | Given that it's difficult to write tests, then there is concern that we attempt all of them at the end of the sprint. | Project | 0.4 | 2 | 3 | 1.2 | Accept | During developement, lines that previously functioned fail and we have no idea why | Oliver | Closed |
 | R6 | Given that all team members are developing different parts of the project at the same time, then there is concern that the different changes in code and merging conflicts will prevent the features from fully working correctly together before the deadline. | Project | 0.5 | 2 | 2 | 1.0 | Avoid | Merge conflicts are present and project does not work as intended | Katie | Open |
 | R7 | Given that roommates are human and are thus prone to miss-interpreting instructions, then there is concern that chores might not be completed as desired or as expected by the creator. | Project | 0.3 | 3 | 2 | 0.6 | Mitigate | Instructions weren't clear for a chore | Akshaya P | Open |
-| R8  | Given that our project relies on Supabase, then there is concern that Supabase goes down and we can no longer use it host our data and old data would be lost. | Business | 0.00001 | 1 | 4 | 0.00004 | Accept | All database calls fail | Oliver | Open |
+| R8  | Given that our project relies on Supabase, then there is concern that Supabase goes down and we can no longer use it host our data and old data would be lost. | Business | 0.00001 | 1 | 4 | 0.00004 | Accept | All database calls fail | Oliver | Closed |
 
 ---
 
