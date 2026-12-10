@@ -44,7 +44,7 @@ I created at least two tests to verify the Complete Chore feature based on the P
 
 ## 4. Full Suite
 
-- Need final test?????
+- Final test, every test pass.
 
 ![Full Test Suite](screenshots/raquel_ramos_full_suite.png)
 
@@ -59,8 +59,18 @@ I created at least two tests to verify the Complete Chore feature based on the P
 
 **What I did:** Right now we are not focusing on this risk, since its no relevant to a feature we need. But we are considering what other feature could be added, to make it a better option against other apps.
 
-**Final Status:** Watching 
+**Final Status:** Watching
+
+
+
+**Risk ID:** R4 Delay
+
+**Did the trigger fire?** No
+
+**What I did:** We keep track of our work to not get behind.
+
+**Final Status:** Closed
 
 ## 6. AI Disclosure
 
-Use ChatGPT for the formatting of the document.
+Use ChatGPT for the formatting of the document and helping figuring out why the test keep failing.
