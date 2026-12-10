@@ -24,6 +24,7 @@
 - **Impact:** 2 (Critical) 
 - **Cost:** 3 days
 - **Exposure:** 0.6 * 3 = 1.8 days
+-  **Status:** Became an issue
 
 ### RMMM (Complete only if this risk is above the cutoff and assigned to you)
 
@@ -32,7 +33,7 @@
 - **Mitigation:** Review the existing backend and database code before implemented new code. Additionally, identify existing paths and database structure that the feature depends on. 
 - **Monitoring:** Watch for undocumented code, unexpected errors, and problems when implementing parts of the new feature. 
 - **Management:** If inherited code causes delays, figure out the issue and make necessary changes to the code.
-- **Status:** Open
+- **Status:** Became an issue
 
 
 ## AI Disclosure

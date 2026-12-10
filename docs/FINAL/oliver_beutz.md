@@ -3,10 +3,10 @@
 1. My Part: I added a method to server to pull chores from the database under one household. Additionally, I added the dashboard's html which is controlled by `dashboard.js`. I made `dashboard.js` call that server function then display each chore. [issue #121](https://github.com/Garcia-X/CS250-Group/issues/121)
 2. My Code: [PR #150](https://github.com/Garcia-X/CS250-Group/pull/150)
 3. My Tests:\
-Test1's criterion is that an error occurs when rendering chores and not logged in to a household.
+Test1 Criterion: Does an error prevent a user from rendering chores while not logged in to a household?
 ![oliver_beutz_test1_before](screenshots/oliver_beutz_test1_before.png)
 ![oliver_beutz_test1_after](screenshots/oliver_beutz_test1_after.png)\
-Test2's criterion is that renderDashboard() renders a given chore when supplied.\
+Test2 Criterion: Can `renderDashboard()` render some chore returned by `fetchChore()` on dashboard.html?\
 ![oliver_beutz_test2_before](screenshots/oliver_beutz_test2_before.png)
 ![oliver_beutz_test2_after](screenshots/oliver_beutz_test2_after.png)
 4. Full Suite:\
