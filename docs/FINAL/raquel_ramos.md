@@ -63,4 +63,4 @@ I created at least two tests to verify the Complete Chore feature based on the P
 
 ## 6. AI Disclosure
 
-Use ChatGPT for the formatting of the document.
+Use ChatGPT for the formatting of the document and helping figuring out why the test keep failing.
