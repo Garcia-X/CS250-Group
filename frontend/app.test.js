@@ -10,6 +10,7 @@ beforeEach(() => {
     document.body.innerHTML = `
         <div id="message" class="message"></div>
         <a id="dashboardLink" style="display: none;"></a>
+        <p id="deleteForm">p</p>
         <p id="createForm">p</p>
         <p id="joinForm">q</p>`;
     jest.resetModules();
