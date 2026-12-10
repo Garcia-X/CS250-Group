@@ -24,7 +24,6 @@
 - **Impact:** 2 (Critical) 
 - **Cost:** 3 days
 - **Exposure:** 0.6 * 3 = 1.8 days
--  **Status:** Became an issue
 
 ### RMMM (Complete only if this risk is above the cutoff and assigned to you)
 
