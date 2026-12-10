@@ -65,7 +65,7 @@ I created at least two tests to verify the Complete Chore feature based on the P
 
 **Did the trigger fire?** No
 
-**What I did:** The risk didn't happen.
+**What I did:** We keep track of our work to not get behind.
 
 **Final Status:** Closed
 
